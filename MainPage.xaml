@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="InventoryMAUI.MainPage"
+             BackgroundColor="#1E1E1E">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="20">
+            
+            <!-- Header -->
+            <Label Text="Product Inventory"
+                   FontSize="28"
+                   FontAttributes="Bold"
+                   TextColor="White"
+                   Margin="0,0,0,10"/>
+
+            <!-- Input Form -->
+            <Frame BackgroundColor="#252526" 
+                   BorderColor="Transparent"
+                   CornerRadius="8"
+                   Padding="20">
+                <VerticalStackLayout Spacing="15">
+                    
+                    <!-- Product Name -->
+                    <VerticalStackLayout Spacing="5">
+                        <Label Text="Product Name" TextColor="#CCCCCC" FontSize="14"/>
+                        <Entry x:Name="txtName"
+                               BackgroundColor="#2D2D30"
+                               TextColor="White"
+                               PlaceholderColor="#888888"
+                               Placeholder="Enter product name"/>
+                    </VerticalStackLayout>
+
+                    <!-- Category -->
+                    <VerticalStackLayout Spacing="5">
+                        <Label Text="Category" TextColor="#CCCCCC" FontSize="14"/>
+                        <Entry x:Name="txtCategory"
+                               BackgroundColor="#2D2D30"
+                               TextColor="White"
+                               PlaceholderColor="#888888"
+                               Placeholder="Enter category"/>
+                    </VerticalStackLayout>
+
+                    <!-- Quantity and Price in a row -->
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                        <!-- Quantity -->
+                        <VerticalStackLayout Grid.Column="0" Spacing="5">
+                            <Label Text="Quantity" TextColor="#CCCCCC" FontSize="14"/>
+                            <Entry x:Name="txtQuantity"
+                                   BackgroundColor="#2D2D30"
+                                   TextColor="White"
+                                   PlaceholderColor="#888888"
+                                   Placeholder="0"
+                                   Keyboard="Numeric"/>
+                        </VerticalStackLayout>
+
+                        <!-- Price -->
+                        <VerticalStackLayout Grid.Column="1" Spacing="5">
+                            <Label Text="Price" TextColor="#CCCCCC" FontSize="14"/>
+                            <Entry x:Name="txtPrice"
+                                   BackgroundColor="#2D2D30"
+                                   TextColor="White"
+                                   PlaceholderColor="#888888"
+                                   Placeholder="0.00"
+                                   Keyboard="Numeric"/>
+                        </VerticalStackLayout>
+                    </Grid>
+
+                    <!-- Add Button -->
+                    <Button x:Name="btnAdd"
+                            Text="Add Product"
+                            BackgroundColor="#007ACC"
+                            TextColor="White"
+                            FontAttributes="Bold"
+                            CornerRadius="4"
+                            Clicked="BtnAdd_Clicked"
+                            Margin="0,10,0,0"/>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Products List -->
+            <Frame BackgroundColor="#252526" 
+                   BorderColor="Transparent"
+                   CornerRadius="8"
+                   Padding="0">
+                <CollectionView x:Name="productsCollection"
+                                BackgroundColor="Transparent">
+                    <CollectionView.Header>
+                        <Grid BackgroundColor="#3F3F46" 
+                              Padding="15,10"
+                              ColumnDefinitions="2*,1.5*,1*,1*">
+                            <Label Grid.Column="0" Text="Product" TextColor="White" FontAttributes="Bold"/>
+                            <Label Grid.Column="1" Text="Category" TextColor="White" FontAttributes="Bold"/>
+                            <Label Grid.Column="2" Text="Qty" TextColor="White" FontAttributes="Bold" HorizontalOptions="End"/>
+                            <Label Grid.Column="3" Text="Price" TextColor="White" FontAttributes="Bold" HorizontalOptions="End"/>
+                        </Grid>
+                    </CollectionView.Header>
+                    
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Grid Padding="15,10" 
+                                  ColumnDefinitions="2*,1.5*,1*,1*"
+                                  BackgroundColor="#2D2D30">
+                                <Label Grid.Column="0" 
+                                       Text="{Binding Name}" 
+                                       TextColor="White" 
+                                       VerticalOptions="Center"/>
+                                <Label Grid.Column="1" 
+                                       Text="{Binding Category}" 
+                                       TextColor="#CCCCCC" 
+                                       VerticalOptions="Center"/>
+                                <Label Grid.Column="2" 
+                                       Text="{Binding Quantity}" 
+                                       TextColor="#CCCCCC" 
+                                       HorizontalOptions="End"
+                                       VerticalOptions="Center"/>
+                                <Label Grid.Column="3" 
+                                       Text="{Binding Price, StringFormat='{0:C2}'}" 
+                                       TextColor="#CCCCCC" 
+                                       HorizontalOptions="End"
+                                       VerticalOptions="Center"/>
+                            </Grid>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </Frame>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
